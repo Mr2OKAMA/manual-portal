@@ -1,6 +1,7 @@
 let categories = [];
 let documents = [];
 let adminQuery = "";
+let editingNo = null;
 
 const els = {
   authPanel: document.querySelector("#auth-panel"),
@@ -14,7 +15,11 @@ const els = {
   search: document.querySelector("#admin-search"),
   list: document.querySelector("#admin-list"),
   count: document.querySelector("#admin-result-count"),
-  empty: document.querySelector("#admin-empty")
+  empty: document.querySelector("#admin-empty"),
+  submitLabel: document.querySelector("#submit-label"),
+  hint: document.querySelector("#form-hint"),
+  heading: document.querySelector("#add-heading"),
+  cancel: document.querySelector("#cancel-edit")
 };
 
 function escapeHtml(value) {
@@ -43,7 +48,7 @@ function renderList() {
       <td><input type="date" value="${escapeHtml(d.date)}" data-date-no="${escapeHtml(d.no)}" aria-label="${escapeHtml(d.no)} の改訂日"></td>
       <td>${linkCell(d.url)}</td>
       <td>${linkCell(d.riskAssessmentUrl)}</td>
-      <td><button type="button" class="delete-button" data-delete-no="${escapeHtml(d.no)}">削除</button></td>
+      <td class="row-actions"><button type="button" class="secondary-button" data-edit-no="${escapeHtml(d.no)}">編集</button> <button type="button" class="delete-button" data-delete-no="${escapeHtml(d.no)}">削除</button></td>
     </tr>`).join("");
 }
 
@@ -80,6 +85,38 @@ els.logout.addEventListener("click", async () => {
   showAdmin(false);
 });
 
+function enterEditMode(doc) {
+  editingNo = doc.no;
+  els.form.elements.no.value = doc.no;
+  els.form.elements.no.readOnly = true;
+  els.form.elements.category.value = doc.category;
+  els.form.elements.title.value = doc.title;
+  els.form.elements.date.value = doc.date;
+  els.form.elements.url.value = doc.url;
+  els.form.elements.riskAssessmentUrl.value = doc.riskAssessmentUrl || "";
+  els.heading.textContent = `${doc.no} を編集`;
+  els.hint.textContent = "文書番号は変更できません。内容を修正して保存してください。";
+  els.submitLabel.textContent = "変更を保存";
+  els.cancel.hidden = false;
+  els.form.scrollIntoView({ behavior: "smooth", block: "start" });
+  els.form.elements.title.focus();
+}
+
+function exitEditMode() {
+  editingNo = null;
+  els.form.reset();
+  els.form.elements.no.readOnly = false;
+  els.heading.textContent = "新規手順書を登録";
+  els.hint.textContent = "文書番号・分類・タイトル・改訂日・本体URLは必須です。";
+  els.submitLabel.textContent = "手順書を登録";
+  els.cancel.hidden = true;
+}
+
+els.cancel.addEventListener("click", () => {
+  exitEditMode();
+  setMessage(els.message, "", false);
+});
+
 els.form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(els.form));
@@ -92,12 +129,17 @@ els.form.addEventListener("submit", async (event) => {
     return;
   }
   try {
-    await ManualDB.addDocument(doc);
-    els.form.reset();
-    setMessage(els.message, `${doc.no} を登録しました。`, false);
+    if (editingNo) {
+      await ManualDB.updateDocument(editingNo, doc);
+      setMessage(els.message, `${doc.no} を更新しました。`, false);
+    } else {
+      await ManualDB.addDocument(doc);
+      setMessage(els.message, `${doc.no} を登録しました。`, false);
+    }
+    exitEditMode();
     await reload();
   } catch (error) {
-    setMessage(els.message, `登録に失敗しました: ${error.message}`, true);
+    setMessage(els.message, `${editingNo ? "更新" : "登録"}に失敗しました: ${error.message}`, true);
   }
 });
 
@@ -120,10 +162,17 @@ els.list.addEventListener("change", async (event) => {
 });
 
 els.list.addEventListener("click", async (event) => {
+  const editNo = event.target.dataset.editNo;
+  if (editNo) {
+    const doc = documents.find((d) => d.no === editNo);
+    if (doc) enterEditMode(doc);
+    return;
+  }
   const no = event.target.dataset.deleteNo;
   if (!no || !confirm(`${no} を削除しますか?`)) return;
   try {
     await ManualDB.deleteDocument(no);
+    if (editingNo === no) exitEditMode();
     setMessage(els.message, `${no} を削除しました。`, false);
     await reload();
   } catch (error) {

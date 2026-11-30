@@ -59,6 +59,17 @@
     if (error) throw new Error(error.code === "23505" ? "この文書番号は既に登録されています。" : error.message);
   }
 
+  async function updateDocument(no, doc) {
+    const { error } = await requireClient().from("documents").update({
+      category: doc.category,
+      title: doc.title,
+      revised_date: doc.date,
+      url: doc.url,
+      risk_assessment_url: doc.riskAssessmentUrl || null
+    }).eq("no", no);
+    if (error) throw new Error(error.message);
+  }
+
   async function updateDate(no, date) {
     const { error } = await requireClient().from("documents").update({ revised_date: date }).eq("no", no);
     if (error) throw new Error(error.message);
@@ -83,5 +94,5 @@
     await requireClient().auth.signOut();
   }
 
-  window.ManualDB = { configured, fetchAll, addDocument, updateDate, deleteDocument, getSession, signIn, signOut };
+  window.ManualDB = { configured, fetchAll, addDocument, updateDocument, updateDate, deleteDocument, getSession, signIn, signOut };
 })();
