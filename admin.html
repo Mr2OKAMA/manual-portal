@@ -13,11 +13,19 @@
 <body>
   <header class="topbar"><div class="topbar__inner">
     <a class="brand" href="index.html" aria-label="Manual Hub ホーム"><span class="brand__mark" aria-hidden="true">M</span><span><strong>MANUAL HUB</strong><small>Operations knowledge base</small></span></a>
-    <div class="topbar__context"><a class="admin-nav" href="id-rules.html">管理番号ルール ↗</a> <span class="divider"></span> <a class="admin-nav" href="json-editor.html">JSONエディター ↗</a> <span class="divider"></span> <a class="back-link" href="index.html">← 一覧へ戻る</a></div>
+    <div class="topbar__context"><a class="admin-nav" href="id-rules.html">管理番号ルール ↗</a> <span class="divider"></span> <a class="admin-nav" href="json-editor.html">JSONエディター ↗</a> <span class="divider"></span> <button type="button" id="logout-button" class="admin-nav" hidden>ログアウト</button> <span class="divider"></span> <a class="back-link" href="index.html">← 一覧へ戻る</a></div>
   </div></header>
   <main class="page-shell admin-shell">
     <section class="intro"><div><p class="eyebrow">DOCUMENT ADMINISTRATION</p><h1>マニュアルを管理する</h1><p class="intro__copy">新しい手順書の登録と、登録済み手順書の改訂日更新・削除ができます。</p></div></section>
-    <div class="admin-grid">
+    <section class="admin-panel" id="auth-panel" hidden>
+      <form id="login-form" novalidate>
+        <label>メールアドレス<input name="email" type="email" required autocomplete="username"></label>
+        <label>パスワード<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="primary-button" type="submit">ログイン</button>
+        <p id="login-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+    <div class="admin-grid" id="admin-grid" hidden>
       <section class="admin-panel" aria-labelledby="add-heading">
         <div class="panel-heading"><span class="panel-index">01</span><div><h2 id="add-heading">新規手順書を登録</h2><p>すべての項目を入力してください。</p></div></div>
         <form id="manual-form" novalidate>
@@ -44,6 +52,7 @@
               <th scope="col">改訂日</th>
               <th scope="col">手順書</th>
               <th scope="col">RA</th>
+              <th scope="col">操作</th>
             </tr>
           </thead>
           <tbody id="admin-list" class="admin-list"></tbody>
@@ -51,9 +60,12 @@
         <div id="admin-empty" class="admin-empty" hidden>検索条件に一致する手順書がありません。</div>
       </section>
     </div>
-    <aside class="notice"><strong>運用メモ</strong><span>共有する手順書情報は `manuals.json` で管理します。この画面での変更はブラウザ内のプレビュー用です。</span></aside>
+    <aside class="notice"><strong>運用メモ</strong><span>手順書情報は Supabase に保存され、全ユーザーに共有されます。登録・更新・削除にはログインが必要です。</span></aside>
   </main>
   <footer><span>MANUAL HUB</span><span>Internal knowledge portal</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

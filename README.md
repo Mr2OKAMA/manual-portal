@@ -10,18 +10,32 @@
 - `index.html`: ポータル画面の構造
 - `style.css`: Microsoft 365 / SharePointを意識したレスポンシブUI
 - `script.js`: 検索、分類絞り込み、件数集計、一覧描画
-- `manuals.json`: 管理者が更新する分類定義とマニュアル表示メタデータ
+- `manuals.json`: 初期データ(Supabase 移行元)。Supabase 未設定時の読み取り専用フォールバック
+- `supabase-config.js`: Supabase の URL / anon キーを設定する枠
+- `db.js`: Supabase アクセス層(取得・登録・改訂日更新・削除・認証)
+- `supabase/schema.sql`: テーブル定義と RLS ポリシー
+- `supabase/seed.sql`: `manuals.json` から生成した初期データ
 - `admin.html`: サイト上で登録・削除を行う管理画面
 - `admin.js`: 管理画面の処理とブラウザ保存
 - `id-rules.html`: マニュアル管理番号の命名ルール一覧
 - `json-editor.html`: ブラウザだけで使える JSON エディター
 - `json-editor.js`: JSON の読み込み・整形・圧縮・検証・ダウンロード処理
 
+## Supabase セットアップ
+
+1. [Supabase](https://supabase.com/) で無料プロジェクトを作成
+2. SQL Editor で `supabase/schema.sql` → `supabase/seed.sql` の順に実行
+3. Authentication > Users で管理者ユーザー(メール/パスワード)を作成
+4. Project Settings > API の **Project URL** と **anon (public) キー**を `supabase-config.js` に入力
+5. 公開し、`admin.html` からログインして登録・改訂日更新・削除
+
+- 閲覧は誰でも可能、書き込みはログイン済みユーザーのみ(RLS)
+- `service_role` キーは絶対にリポジトリへ入れないでください
+- 未設定の間は `manuals.json` を読み取り専用で表示します
+
 ## Site administration
 
-一覧画面右上の「管理画面」から `admin.html` を開きます。文書番号、分類、タイトル、改訂日、SharePoint URLを入力して登録すると、一覧画面へ反映されます。
-
-GitHub Pagesは静的ホスティングのため、管理画面での変更は操作したブラウザの `localStorage` に保存されるプレビュー用の差分です。全ユーザーで共有する場合は `manuals.json` を直接更新してください。
+一覧画面右上の「管理画面」から `admin.html` を開き、ログインします。文書番号、分類、タイトル、改訂日、SharePoint URL を入力して登録でき、登録済み手順書の改訂日更新・削除も可能です。変更は Supabase に保存され、全ユーザーに共有されます。
 
 ## JSON editor
 
@@ -33,22 +47,9 @@ GitHub Pagesは静的ホスティングのため、管理画面での変更は�
 - `整形` / `圧縮`: pretty print と minify を実行
 - `JSONをダウンロード`: 編集結果をローカルへ保存
 
-## Data maintenance
+## Data
 
-管理者は `manuals.json` の `categories` と `documents` を編集します。文書の各要素は次の形式です。
-
-```json
-{
-	"no": "01-001",
-	"category": "01",
-	"categoryName": "運転・運用マニュアル",
-	"title": "ボイラー起動手順",
-	"date": "2026-08-01",
-	"url": "https://sharepoint.example.com/manuals/01-001"
-}
-```
-
-分類コードは `01`（運転・運用）、`02`（保守・点検）、`03`（緊急時対応）、`04`（分析・測定）です。`url` はSharePoint上の実際の文書URLに置き換えてください。
+データは Supabase の `categories`(code, name)と `documents`(no, category, title, revised_date, url, risk_assessment_url)テーブルで管理します。分類コードは `01`(運転・運用)、`02`(保守・点検)、`03`(緊急時対応)、`04`(分析・測定)です。`url` は SharePoint 上の実際の文書 URL を入れます。JSON エディターは `manuals.json` の編集・バックアップ用途です。
 
 SharePoint APIへの接続は行いません。SharePoint上のファイルを開くための URL だけを `url` に保持します。
 
