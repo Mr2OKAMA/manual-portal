@@ -59,6 +59,23 @@
     if (error) throw new Error(error.code === "23505" ? "この文書番号は既に登録されています。" : error.message);
   }
 
+  async function bulkUpsert(rows, overwrite) {
+    const payload = rows.map((doc) => ({
+      no: doc.no,
+      category: doc.category,
+      title: doc.title,
+      revised_date: doc.date,
+      url: doc.url,
+      risk_assessment_url: doc.riskAssessmentUrl || null
+    }));
+    const chunkSize = 500;
+    for (let i = 0; i < payload.length; i += chunkSize) {
+      const { error } = await requireClient().from("documents")
+        .upsert(payload.slice(i, i + chunkSize), { onConflict: "no", ignoreDuplicates: !overwrite });
+      if (error) throw new Error(`${i + 1}件目付近で失敗しました: ${error.message}`);
+    }
+  }
+
   async function updateDocument(no, doc) {
     const { error } = await requireClient().from("documents").update({
       category: doc.category,
@@ -94,5 +111,5 @@
     await requireClient().auth.signOut();
   }
 
-  window.ManualDB = { configured, fetchAll, addDocument, updateDocument, updateDate, deleteDocument, getSession, signIn, signOut };
+  window.ManualDB = { configured, fetchAll, addDocument, bulkUpsert, updateDocument, updateDate, deleteDocument, getSession, signIn, signOut };
 })();

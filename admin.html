@@ -61,12 +61,32 @@
         <div id="admin-empty" class="admin-empty" hidden>検索条件に一致する手順書がありません。</div>
       </section>
     </div>
+    <section class="admin-panel" id="bulk-panel" aria-labelledby="bulk-heading" hidden>
+      <div class="panel-heading"><span class="panel-index">03</span><div><h2 id="bulk-heading">一括登録(CSV)</h2><p>Excel の表をコピーして貼り付けるか、CSV ファイルを選択してください。</p></div></div>
+      <p class="bulk-help">列の順番: <code>文書番号, 分類コード, タイトル, 改訂日, 本体URL, リスクURL(任意)</code>。1行目の見出し行は自動で判別します。改訂日は <code>2026-11-30</code> または <code>2026/11/30</code> 形式です。</p>
+      <div class="bulk-actions">
+        <button type="button" class="secondary-button" id="bulk-template">テンプレートCSVをダウンロード</button>
+        <label class="file-button">CSVファイルを選択<input type="file" id="bulk-file" accept=".csv,.tsv,.txt,text/csv" hidden></label>
+      </div>
+      <textarea id="bulk-text" rows="8" spellcheck="false" placeholder="MH00-0001,02,ポンプ点検手順,2026-11-30,https://sharepoint.example.com/...,"></textarea>
+      <label class="bulk-mode"><input type="radio" name="bulk-mode" value="skip" checked> 登録済みの文書番号はスキップ</label>
+      <label class="bulk-mode"><input type="radio" name="bulk-mode" value="overwrite"> 登録済みの文書番号は上書き更新</label>
+      <div class="bulk-actions">
+        <button type="button" class="secondary-button" id="bulk-preview">内容を確認</button>
+        <button type="button" class="primary-button" id="bulk-run" disabled>この内容で登録</button>
+      </div>
+      <p id="bulk-message" class="form-message" role="status"></p>
+      <div id="bulk-result" hidden>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>行</th><th>状態</th><th>文書番号</th><th>分類</th><th>タイトル</th><th>改訂日</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
+      </div>
+    </section>
     <aside class="notice"><strong>運用メモ</strong><span>手順書情報は Supabase に保存され、全ユーザーに共有されます。登録・更新・削除にはログインが必要です。</span></aside>
   </main>
   <footer><span>MANUAL HUB</span><span>Internal knowledge portal</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="db.js"></script>
+  <script src="bulk.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

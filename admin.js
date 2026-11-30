@@ -64,6 +64,7 @@ function showAdmin(loggedIn) {
   els.authPanel.hidden = loggedIn;
   els.grid.hidden = !loggedIn;
   els.logout.hidden = !loggedIn;
+  document.querySelector("#bulk-panel").hidden = !loggedIn;
 }
 
 els.loginForm.addEventListener("submit", async (event) => {
@@ -179,6 +180,8 @@ els.list.addEventListener("click", async (event) => {
     setMessage(els.message, `削除に失敗しました: ${error.message}`, true);
   }
 });
+
+document.addEventListener("documents-changed", () => reload().catch((e) => setMessage(els.message, e.message, true)));
 
 async function initialize() {
   if (!ManualDB.configured) {
