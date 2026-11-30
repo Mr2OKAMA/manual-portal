@@ -3,7 +3,6 @@
 工場・プラント向けのマニュアル管理ポータルです。GitHub Pagesで公開できるVanilla JavaScript構成になっています。
 
 - 公開サイト: https://mr2okama.github.io/manual-portal/
-- JSONエディター: https://mr2okama.github.io/manual-portal/json-editor.html
 
 ## Files
 
@@ -18,8 +17,6 @@
 - `admin.html`: サイト上で登録・削除を行う管理画面
 - `admin.js`: 管理画面の処理とブラウザ保存
 - `id-rules.html`: マニュアル管理番号の命名ルール一覧
-- `json-editor.html`: ブラウザだけで使える JSON エディター
-- `json-editor.js`: JSON の読み込み・整形・圧縮・検証・ダウンロード処理
 
 ## Supabase セットアップ
 
@@ -36,16 +33,6 @@
 ## Site administration
 
 一覧画面右上の「管理画面」から `admin.html` を開き、ログインします。文書番号、分類、タイトル、改訂日、SharePoint URL を入力して登録でき、登録済み手順書の改訂日更新・削除も可能です。変更は Supabase に保存され、全ユーザーに共有されます。
-
-## JSON editor
-
-一覧画面や各サブページ上部の「JSONエディター」リンク、または [公開JSONエディター](https://mr2okama.github.io/manual-portal/json-editor.html) から `json-editor.html` を開くと、`manuals.json` を初期表示した状態で JSON を編集できます。
-
-- `JSONファイルを開く`: UTF-8 の `.json` ファイルをローカルから読み込み
-- `documents` 個別編集: `no` / `category` / `categoryName` / `title` / `date` / `url` をフォームから編集し、JSON テキストと双方向同期
-- `構文チェック`: JSON の妥当性を確認し、エラー時は位置情報付きで表示
-- `整形` / `圧縮`: pretty print と minify を実行
-- `JSONをダウンロード`: 編集結果をローカルへ保存
 
 ## Data
 
