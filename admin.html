@@ -27,7 +27,7 @@
     </section>
     <div class="admin-grid" id="admin-grid" hidden>
       <section class="admin-panel" aria-labelledby="add-heading">
-        <div class="panel-heading"><span class="panel-index">01</span><div><h2 id="add-heading">新規手順書を登録</h2><p>すべての項目を入力してください。</p></div></div>
+        <div class="panel-heading"><span class="panel-index">01</span><div><h2 id="add-heading">新規手順書を登録</h2><p id="form-hint">文書番号・分類・タイトル・改訂日・本体URLは必須です。</p></div></div>
         <form id="manual-form" novalidate>
           <label>文書番号<input name="no" required placeholder="例: 01-004"></label>
           <label>分類<select name="category" id="admin-category" required></select></label>
@@ -35,7 +35,8 @@
           <label>改訂日<input name="date" type="date" required></label>
           <label>マニュアル本体 URL<input name="url" type="url" required placeholder="https://..."></label>
           <label>リスクアセスメント URL<input name="riskAssessmentUrl" type="url" placeholder="https://... (オプション)"></label>
-          <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> 手順書を登録</button>
+          <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> <span id="submit-label">手順書を登録</span></button>
+          <button class="secondary-button" type="button" id="cancel-edit" hidden>編集をやめる</button>
           <p id="form-message" class="form-message" role="status"></p>
         </form>
       </section>
