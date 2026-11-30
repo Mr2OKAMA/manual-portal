@@ -230,3 +230,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .bulk-status--skip { color: #8a6d00; font-weight: 600; }
 .bulk-status--error { color: var(--red); font-weight: 600; }
 #bulk-result { margin-top: 12px; max-height: 420px; overflow: auto; }
+
+/* Admin console */
+#console { display: grid; gap: 24px; }
+.account-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+.row-actions { white-space: nowrap; }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual Hub アドミン専用ページ">
+  <title>Manual Hub | アドミン専用ページ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><div class="topbar__inner">
+    <a class="brand" href="index.html" aria-label="Manual Hub ホーム"><span class="brand__mark" aria-hidden="true">M</span><span><strong>MANUAL HUB</strong><small>Operations knowledge base</small></span></a>
+    <div class="topbar__context"><a class="admin-nav" href="admin.html">マニュアル管理 ↗</a> <span class="divider"></span> <button type="button" id="logout-button" class="admin-nav" hidden>ログアウト</button> <span class="divider"></span> <a class="back-link" href="index.html">← 一覧へ戻る</a></div>
+  </div></header>
+  <main class="page-shell admin-shell">
+    <section class="intro"><div><p class="eyebrow">ADMIN CONSOLE</p><h1>アドミン専用ページ</h1><p class="intro__copy">手順書の一括登録と、アカウントの管理ができます。管理者(admin)のみ利用できます。</p></div></section>
+    <section class="admin-panel" id="gate-panel">
+      <p id="gate-message" class="form-message" role="status">確認中...</p>
+      <p><a class="admin-nav" href="admin.html">管理画面でログインする ↗</a></p>
+    </section>
+    <div id="console" hidden>
+    <section class="admin-panel" id="bulk-panel" aria-labelledby="bulk-heading">
+      <div class="panel-heading"><span class="panel-index">01</span><div><h2 id="bulk-heading">一括登録(CSV)</h2><p>Excel の表をコピーして貼り付けるか、CSV ファイルを選択してください。</p></div></div>
+      <p class="bulk-help">列の順番: <code>文書番号, 分類コード, タイトル, 改訂日, 本体URL, リスクURL(任意)</code>。1行目の見出し行は自動で判別します。改訂日は <code>2026-11-30</code> または <code>2026/11/30</code> 形式です。</p>
+      <div class="bulk-actions">
+        <button type="button" class="secondary-button" id="bulk-template">テンプレートCSVをダウンロード</button>
+        <label class="file-button">CSVファイルを選択<input type="file" id="bulk-file" accept=".csv,.tsv,.txt,text/csv" hidden></label>
+      </div>
+      <textarea id="bulk-text" rows="8" spellcheck="false" placeholder="MH00-0001,02,ポンプ点検手順,2026-11-30,https://sharepoint.example.com/...,"></textarea>
+      <label class="bulk-mode"><input type="radio" name="bulk-mode" value="skip" checked> 登録済みの文書番号はスキップ</label>
+      <label class="bulk-mode"><input type="radio" name="bulk-mode" value="overwrite"> 登録済みの文書番号は上書き更新</label>
+      <div class="bulk-actions">
+        <button type="button" class="secondary-button" id="bulk-preview">内容を確認</button>
+        <button type="button" class="primary-button" id="bulk-run" disabled>この内容で登録</button>
+      </div>
+      <p id="bulk-message" class="form-message" role="status"></p>
+      <div id="bulk-result" hidden>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>行</th><th>状態</th><th>文書番号</th><th>分類</th><th>タイトル</th><th>改訂日</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
+      </div>
+    </section>
+    <section class="admin-panel" id="accounts-panel" aria-labelledby="accounts-heading">
+      <div class="panel-heading"><span class="panel-index">02</span><div><h2 id="accounts-heading">アカウント管理</h2><p>アカウントの作成、権限変更、パスワード再設定、削除ができます。</p></div></div>
+      <p class="bulk-help"><strong>admin</strong>: 手順書の編集 + このページ(一括登録・アカウント管理)。<strong>editor</strong>: 手順書の登録・編集・削除のみ。</p>
+      <form id="account-form" novalidate class="account-form">
+        <label>メールアドレス<input name="email" type="email" required autocomplete="off"></label>
+        <label>初期パスワード(8文字以上)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <label>権限<select name="role"><option value="editor">editor(編集者)</option><option value="admin">admin(管理者)</option></select></label>
+        <button class="primary-button" type="submit">アカウントを作成</button>
+      </form>
+      <p id="account-message" class="form-message" role="status"></p>
+      <div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>メールアドレス</th><th>権限</th><th>作成日</th><th>最終ログイン</th><th>操作</th></tr></thead>
+        <tbody id="account-list"></tbody>
+      </table></div>
+    </section>
+    </div>
+  </main>
+  <footer><span>MANUAL HUB</span><span>Internal knowledge portal</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="bulk.js"></script>
+  <script src="admin-console.js"></script>
+</body>
+</html>

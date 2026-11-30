@@ -107,9 +107,28 @@
     if (error) throw new Error(error.message);
   }
 
+  function getRole(session) {
+    return session?.user?.app_metadata?.role || null;
+  }
+
+  function canEdit(role) {
+    return role === "admin" || role === "editor";
+  }
+
+  async function manageUsers(payload) {
+    const { data, error } = await requireClient().functions.invoke("admin-users", { body: payload });
+    if (error) {
+      let detail = error.message;
+      try { detail = (await error.context.json()).error || detail; } catch { /* keep default message */ }
+      throw new Error(detail);
+    }
+    if (data?.error) throw new Error(data.error);
+    return data;
+  }
+
   async function signOut() {
     await requireClient().auth.signOut();
   }
 
-  window.ManualDB = { configured, fetchAll, addDocument, bulkUpsert, updateDocument, updateDate, deleteDocument, getSession, signIn, signOut };
+  window.ManualDB = { configured, fetchAll, addDocument, bulkUpsert, updateDocument, updateDate, deleteDocument, getSession, getRole, canEdit, manageUsers, signIn, signOut };
 })();

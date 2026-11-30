@@ -12,6 +12,9 @@
 - `manuals.json`: 初期データ(Supabase 移行元)。Supabase 未設定時の読み取り専用フォールバック
 - `supabase-config.js`: Supabase の URL / anon キーを設定する枠
 - `db.js`: Supabase アクセス層(取得・登録・改訂日更新・削除・認証)
+- `admin-console.html` / `admin-console.js` / `bulk.js`: アドミン専用ページ(CSV一括登録・アカウント管理)
+- `supabase/roles.sql`: 権限(admin / editor)用の RLS ポリシー
+- `supabase/functions/admin-users/index.ts`: アカウント管理用 Edge Function
 - `supabase/schema.sql`: テーブル定義と RLS ポリシー
 - `supabase/seed.sql`: `manuals.json` から生成した初期データ
 - `admin.html`: サイト上で登録・削除を行う管理画面
@@ -29,6 +32,23 @@
 - 閲覧は誰でも可能、書き込みはログイン済みユーザーのみ(RLS)
 - `service_role` キーは絶対にリポジトリへ入れないでください
 - 未設定の間は `manuals.json` を読み取り専用で表示します
+
+## 権限とアドミン専用ページ
+
+| 権限 | できること |
+| --- | --- |
+| `admin` | 手順書の編集(`admin.html`)+ アドミン専用ページ(`admin-console.html`: CSV一括登録・アカウント管理) |
+| `editor` | 手順書の登録・編集・削除(`admin.html`) |
+
+権限はユーザーの `app_metadata.role` に保存します(本人は書き換え不可)。
+
+### セットアップ(初回のみ)
+1. SQL Editor で `supabase/roles.sql` を実行(既存ユーザーは admin になります)
+2. Edge Functions → Deploy a new function → 名前 `admin-users` で `supabase/functions/admin-users/index.ts` の内容を貼り付けてデプロイ
+3. 関数の設定で **Verify JWT** を OFF にします(関数内で admin 権限を自前で検証します)
+4. 一度ログアウト → ログインし直して権限を反映
+
+`service_role` キーは Edge Function の環境変数として Supabase が自動で渡すため、リポジトリやブラウザには置きません。
 
 ## Site administration
 

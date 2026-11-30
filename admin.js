@@ -60,11 +60,16 @@ async function reload() {
   renderList();
 }
 
-function showAdmin(loggedIn) {
+function showAdmin(loggedIn, role) {
+  const allowed = loggedIn && ManualDB.canEdit(role);
   els.authPanel.hidden = loggedIn;
-  els.grid.hidden = !loggedIn;
+  els.grid.hidden = !allowed;
   els.logout.hidden = !loggedIn;
-  document.querySelector("#bulk-panel").hidden = !loggedIn;
+  document.querySelector("#console-link").hidden = !(allowed && role === "admin");
+  document.querySelector("#no-role")?.remove();
+  if (loggedIn && !allowed) {
+    els.grid.insertAdjacentHTML("beforebegin", '<p class="form-message" data-state="error" id="no-role">このアカウントには編集権限がありません。管理者に権限付与を依頼してください。</p>');
+  }
 }
 
 els.loginForm.addEventListener("submit", async (event) => {
@@ -74,8 +79,9 @@ els.loginForm.addEventListener("submit", async (event) => {
     await ManualDB.signIn(String(data.get("email")).trim(), String(data.get("password")));
     els.loginForm.reset();
     setMessage(els.loginMessage, "", false);
-    showAdmin(true);
-    await reload();
+    const session = await ManualDB.getSession();
+    showAdmin(true, ManualDB.getRole(session));
+    if (ManualDB.canEdit(ManualDB.getRole(session))) await reload();
   } catch (error) {
     setMessage(els.loginMessage, `ログインに失敗しました: ${error.message}`, true);
   }
@@ -181,8 +187,6 @@ els.list.addEventListener("click", async (event) => {
   }
 });
 
-document.addEventListener("documents-changed", () => reload().catch((e) => setMessage(els.message, e.message, true)));
-
 async function initialize() {
   if (!ManualDB.configured) {
     showAdmin(false);
@@ -191,8 +195,8 @@ async function initialize() {
     return;
   }
   const session = await ManualDB.getSession();
-  showAdmin(Boolean(session));
-  if (session) await reload();
+  showAdmin(Boolean(session), ManualDB.getRole(session));
+  if (session && ManualDB.canEdit(ManualDB.getRole(session))) await reload();
 }
 
 initialize().catch((error) => setMessage(els.loginMessage, error.message, true));
