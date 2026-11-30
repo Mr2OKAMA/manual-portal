@@ -41,7 +41,7 @@ function renderList() {
   els.count.textContent = `${items.length}件`;
   els.empty.hidden = items.length !== 0;
   els.list.innerHTML = items.map((d) => `
-    <tr>
+    <tr class="${d.no === editingNo ? "is-editing-row" : ""}">
       <td><span class="document-number">${escapeHtml(d.no)}</span></td>
       <td>${escapeHtml(d.categoryName)}</td>
       <td class="title-cell">${escapeHtml(d.title)}</td>
@@ -105,6 +105,8 @@ function enterEditMode(doc) {
   els.hint.textContent = "文書番号は変更できません。内容を修正して保存してください。";
   els.submitLabel.textContent = "変更を保存";
   els.cancel.hidden = false;
+  document.querySelector("#form-panel").classList.add("is-editing");
+  renderList();
   els.form.scrollIntoView({ behavior: "smooth", block: "start" });
   els.form.elements.title.focus();
 }
@@ -117,6 +119,8 @@ function exitEditMode() {
   els.hint.textContent = "文書番号・分類・タイトル・改訂日・本体URLは必須です。";
   els.submitLabel.textContent = "手順書を登録";
   els.cancel.hidden = true;
+  document.querySelector("#form-panel").classList.remove("is-editing");
+  renderList();
 }
 
 els.cancel.addEventListener("click", () => {
