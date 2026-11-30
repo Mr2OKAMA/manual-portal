@@ -33,3 +33,8 @@ create policy "categories_write" on public.categories for all to authenticated u
 
 drop policy if exists "documents_write" on public.documents;
 create policy "documents_write" on public.documents for all to authenticated using (true) with check (true);
+
+-- Data API 経由のアクセス権限(RLS ポリシーと併用)
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.documents to anon, authenticated;
+grant insert, update, delete on public.categories, public.documents to authenticated;
