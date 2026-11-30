@@ -78,13 +78,14 @@
 
   async function updateDocument(no, doc) {
     const { error } = await requireClient().from("documents").update({
+      no: doc.no,
       category: doc.category,
       title: doc.title,
       revised_date: doc.date,
       url: doc.url,
       risk_assessment_url: doc.riskAssessmentUrl || null
     }).eq("no", no);
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(error.code === "23505" ? "この文書番号は既に登録されています。" : error.message);
   }
 
   async function updateDate(no, date) {

@@ -95,14 +95,13 @@ els.logout.addEventListener("click", async () => {
 function enterEditMode(doc) {
   editingNo = doc.no;
   els.form.elements.no.value = doc.no;
-  els.form.elements.no.readOnly = true;
   els.form.elements.category.value = doc.category;
   els.form.elements.title.value = doc.title;
   els.form.elements.date.value = doc.date;
   els.form.elements.url.value = doc.url;
   els.form.elements.riskAssessmentUrl.value = doc.riskAssessmentUrl || "";
   els.heading.textContent = `${doc.no} を編集`;
-  els.hint.textContent = "文書番号は変更できません。内容を修正して保存してください。";
+  els.hint.textContent = "文書番号を含め、すべての項目を修正できます。内容を修正して保存してください。";
   els.submitLabel.textContent = "変更を保存";
   els.cancel.hidden = false;
   document.querySelector("#form-panel").classList.add("is-editing");
@@ -114,7 +113,6 @@ function enterEditMode(doc) {
 function exitEditMode() {
   editingNo = null;
   els.form.reset();
-  els.form.elements.no.readOnly = false;
   els.heading.textContent = "新規手順書を登録";
   els.hint.textContent = "文書番号・分類・タイトル・改訂日・本体URLは必須です。";
   els.submitLabel.textContent = "手順書を登録";
@@ -142,7 +140,7 @@ els.form.addEventListener("submit", async (event) => {
   try {
     if (editingNo) {
       await ManualDB.updateDocument(editingNo, doc);
-      setMessage(els.message, `${doc.no} を更新しました。`, false);
+      setMessage(els.message, editingNo === doc.no ? `${doc.no} を更新しました。` : `${editingNo} を ${doc.no} に変更して更新しました。`, false);
     } else {
       await ManualDB.addDocument(doc);
       setMessage(els.message, `${doc.no} を登録しました。`, false);
