@@ -1,30 +1,10 @@
 const state = { query: "", category: "" };
-const STORAGE_KEY = "manual-hub-documents";
 let categories = [];
 
 async function loadDocuments() {
-  try {
-    const response = await fetch("./manuals.json");
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: manuals.json が見つかりません。リポジトリルートで python3 -m http.server 8000 を実行してください。`);
-    }
-    
-    const metadata = await response.json();
-    if (!Array.isArray(metadata.categories) || !Array.isArray(metadata.documents)) {
-      throw new Error("手順書メタデータの形式が不正です。");
-    }
-    categories = metadata.categories;
-    
-    const savedDocuments = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    const removedNumbers = new Set(savedDocuments.filter((item) => item.deleted).map((item) => item.no));
-    const dateOverrides = new Map(savedDocuments.filter((item) => item.override).map((item) => [item.no, item.date]));
-    const addedDocuments = savedDocuments.filter((item) => !item.deleted && !item.override);
-    const baseDocuments = metadata.documents.filter((item) => !removedNumbers.has(item.no)).map((item) => ({ ...item, date: dateOverrides.get(item.no) || item.date }));
-    return [...baseDocuments, ...addedDocuments];
-  } catch (error) {
-    console.error("Error loading documents:", error);
-    throw error;
-  }
+  const data = await ManualDB.fetchAll();
+  categories = data.categories;
+  return data.documents;
 }
 
 const elements = {
@@ -38,6 +18,14 @@ const elements = {
   resultsLabel: document.querySelector("#results-label")
 };
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function safeUrl(value) {
+  return /^https?:\/\//i.test(value || "") ? escapeHtml(value) : "#";
+}
+
 function normalize(value) {
   return value.toLocaleLowerCase("ja-JP").replace(/\s/g, "");
 }
@@ -47,14 +35,14 @@ function formatDate(date) {
 }
 
 function renderCategoryOptions() {
-  elements.filter.insertAdjacentHTML("beforeend", categories.map(({ code, name }) => `<option value="${code}">${code} ${name}</option>`).join(""));
+  elements.filter.insertAdjacentHTML("beforeend", categories.map(({ code, name }) => `<option value="${escapeHtml(code)}">${escapeHtml(code)} ${escapeHtml(name)}</option>`).join(""));
 }
 
 function renderSummary(items) {
   elements.total.textContent = items.length;
   elements.summary.innerHTML = categories.map(({ code, name }) => {
     const count = items.filter((item) => item.category === code).length;
-    return `<div class="summary-item"><span class="summary-item__code">${code}</span><span>${name}</span><strong>${count}<small>件</small></strong></div>`;
+    return `<div class="summary-item"><span class="summary-item__code">${escapeHtml(code)}</span><span>${escapeHtml(name)}</span><strong>${count}<small>件</small></strong></div>`;
   }).join("");
 }
 
@@ -72,12 +60,12 @@ function renderList(items) {
   elements.resultsLabel.textContent = state.query || state.category ? "検索結果" : "マニュアル一覧";
   elements.list.innerHTML = filteredDocuments.map((item) => `
     <tr>
-      <td><span class="document-number">${item.no}</span></td>
-      <td><span class="category-tag category-tag--${item.category}">${item.categoryName}</span></td>
-      <td class="title-cell">${item.title}</td>
+      <td><span class="document-number">${escapeHtml(item.no)}</span></td>
+      <td><span class="category-tag category-tag--${escapeHtml(item.category)}">${escapeHtml(item.categoryName)}</span></td>
+      <td class="title-cell">${escapeHtml(item.title)}</td>
       <td class="date-cell">${formatDate(item.date)}</td>
-      <td class="action-column"><a class="open-link" href="${item.url}" target="_blank" rel="noopener noreferrer">開く <span aria-hidden="true">↗</span></a></td>
-      <td class="action-column"><a class="open-link" href="${item.riskAssessmentUrl || '#'}" target="_blank" rel="noopener noreferrer" ${!item.riskAssessmentUrl ? 'disabled aria-disabled="true" style="opacity: 0.5; cursor: not-allowed;"' : ''}>開く <span aria-hidden="true">↗</span></a></td>
+      <td class="action-column"><a class="open-link" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">開く <span aria-hidden="true">↗</span></a></td>
+      <td class="action-column"><a class="open-link" href="${safeUrl(item.riskAssessmentUrl)}" target="_blank" rel="noopener noreferrer" ${!item.riskAssessmentUrl ? 'disabled aria-disabled="true" style="opacity: 0.5; cursor: not-allowed;"' : ''}>開く <span aria-hidden="true">↗</span></a></td>
     </tr>`).join("");
   elements.empty.hidden = filteredDocuments.length !== 0;
 }

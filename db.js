@@ -1,0 +1,87 @@
+// データアクセス層。Supabase が未設定の場合は manuals.json を読み取り専用で使用します。
+(function () {
+  const config = window.SUPABASE_CONFIG || {};
+  const configured = Boolean(config.url && config.anonKey)
+    && !config.url.startsWith("YOUR_") && !config.anonKey.startsWith("YOUR_");
+  const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
+
+  function toDocument(row, categoryMap) {
+    return {
+      no: row.no,
+      category: row.category,
+      categoryName: categoryMap.get(row.category) || row.category,
+      title: row.title,
+      date: row.revised_date,
+      url: row.url,
+      riskAssessmentUrl: row.risk_assessment_url || ""
+    };
+  }
+
+  async function loadFromJson() {
+    const response = await fetch("./manuals.json");
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: manuals.json が見つかりません。Supabase の設定 (supabase-config.js) を確認してください。`);
+    }
+    return response.json();
+  }
+
+  function requireClient() {
+    if (!client) {
+      throw new Error("Supabase が未設定です。supabase-config.js に URL と anon キーを入力してください。");
+    }
+    return client;
+  }
+
+  async function fetchAll() {
+    if (!client) {
+      const data = await loadFromJson();
+      return { categories: data.categories, documents: data.documents };
+    }
+    const [cats, docs] = await Promise.all([
+      client.from("categories").select("code, name").order("code"),
+      client.from("documents").select("*").order("no")
+    ]);
+    if (cats.error) throw new Error(`分類の取得に失敗しました: ${cats.error.message}`);
+    if (docs.error) throw new Error(`手順書の取得に失敗しました: ${docs.error.message}`);
+    const categoryMap = new Map(cats.data.map((c) => [c.code, c.name]));
+    return { categories: cats.data, documents: docs.data.map((row) => toDocument(row, categoryMap)) };
+  }
+
+  async function addDocument(doc) {
+    const { error } = await requireClient().from("documents").insert({
+      no: doc.no,
+      category: doc.category,
+      title: doc.title,
+      revised_date: doc.date,
+      url: doc.url,
+      risk_assessment_url: doc.riskAssessmentUrl || null
+    });
+    if (error) throw new Error(error.code === "23505" ? "この文書番号は既に登録されています。" : error.message);
+  }
+
+  async function updateDate(no, date) {
+    const { error } = await requireClient().from("documents").update({ revised_date: date }).eq("no", no);
+    if (error) throw new Error(error.message);
+  }
+
+  async function deleteDocument(no) {
+    const { error } = await requireClient().from("documents").delete().eq("no", no);
+    if (error) throw new Error(error.message);
+  }
+
+  async function getSession() {
+    const { data } = await requireClient().auth.getSession();
+    return data.session;
+  }
+
+  async function signIn(email, password) {
+    const { error } = await requireClient().auth.signInWithPassword({ email, password });
+    if (error) throw new Error(error.message);
+  }
+
+  async function signOut() {
+    await requireClient().auth.signOut();
+  }
+
+  window.ManualDB = { configured, fetchAll, addDocument, updateDate, deleteDocument, getSession, signIn, signOut };
+})();
