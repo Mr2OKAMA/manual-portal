@@ -59,6 +59,23 @@
     if (error) throw new Error(error.code === "23505" ? "この文書番号は既に登録されています。" : error.message);
   }
 
+  async function bulkUpsert(rows, overwrite) {
+    const payload = rows.map((doc) => ({
+      no: doc.no,
+      category: doc.category,
+      title: doc.title,
+      revised_date: doc.date,
+      url: doc.url,
+      risk_assessment_url: doc.riskAssessmentUrl || null
+    }));
+    const chunkSize = 500;
+    for (let i = 0; i < payload.length; i += chunkSize) {
+      const { error } = await requireClient().from("documents")
+        .upsert(payload.slice(i, i + chunkSize), { onConflict: "no", ignoreDuplicates: !overwrite });
+      if (error) throw new Error(`${i + 1}件目付近で失敗しました: ${error.message}`);
+    }
+  }
+
   async function updateDocument(no, doc) {
     const { error } = await requireClient().from("documents").update({
       category: doc.category,
@@ -90,9 +107,28 @@
     if (error) throw new Error(error.message);
   }
 
+  function getRole(session) {
+    return session?.user?.app_metadata?.role || null;
+  }
+
+  function canEdit(role) {
+    return role === "admin" || role === "editor";
+  }
+
+  async function manageUsers(payload) {
+    const { data, error } = await requireClient().functions.invoke("admin-users", { body: payload });
+    if (error) {
+      let detail = error.message;
+      try { detail = (await error.context.json()).error || detail; } catch { /* keep default message */ }
+      throw new Error(detail);
+    }
+    if (data?.error) throw new Error(data.error);
+    return data;
+  }
+
   async function signOut() {
     await requireClient().auth.signOut();
   }
 
-  window.ManualDB = { configured, fetchAll, addDocument, updateDocument, updateDate, deleteDocument, getSession, signIn, signOut };
+  window.ManualDB = { configured, fetchAll, addDocument, bulkUpsert, updateDocument, updateDate, deleteDocument, getSession, getRole, canEdit, manageUsers, signIn, signOut };
 })();

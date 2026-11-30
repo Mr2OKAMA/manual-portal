@@ -218,3 +218,20 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 @media (max-width: 950px) { .editor-grid { grid-template-columns: 1fr; } .editor-textarea { min-height: 360px; } }
 @media (max-width: 720px) { .document-card__fields { grid-template-columns: 1fr; } .document-card__fields label:last-child { grid-column: auto; } .document-card__header { align-items: stretch; flex-direction: column; } }
 @media (max-width: 600px) { .topbar__inner, .page-shell { padding-left: 18px; padding-right: 18px; } .topbar__context, .intro__meta { display: none; } .page-shell { padding-top: 35px; } .intro { margin-bottom: 18px; } .editor-actions, .document-editor-toolbar { flex-direction: column; } .secondary-button, .ghost-button, .file-button, .primary-button, .delete-button { width: 100%; } .document-card { padding: 16px; } }
+
+/* Bulk import */
+#bulk-panel { margin-top: 24px; }
+.bulk-help { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 14px; }
+.bulk-help code { background: #eef3f8; padding: 1px 5px; }
+.bulk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+#bulk-text { border: 1px solid var(--line); box-sizing: border-box; font: 12px/1.6 ui-monospace, Consolas, monospace; padding: 10px; width: 100%; }
+.bulk-mode { display: block; font-size: 13px; margin: 6px 0; }
+.bulk-status--ok { color: #1a7f4b; font-weight: 600; }
+.bulk-status--skip { color: #8a6d00; font-weight: 600; }
+.bulk-status--error { color: var(--red); font-weight: 600; }
+#bulk-result { margin-top: 12px; max-height: 420px; overflow: auto; }
+
+/* Admin console */
+#console { display: grid; gap: 24px; }
+.account-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+.row-actions { white-space: nowrap; }
