@@ -1,0 +1,20 @@
+Sub GetHyperlinkURL()
+
+    Dim ws As Worksheet
+    Dim lastRow As Long
+    Dim i As Long
+
+    Set ws = ActiveSheet
+
+    lastRow = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+
+    For i = 2 To lastRow
+
+        If ws.Cells(i, "A").Hyperlinks.Count > 0 Then
+            ws.Cells(i, "B").Value = _
+                ws.Cells(i, "A").Hyperlinks(1).Address
+        End If
+
+    Next i
+
+End Sub
