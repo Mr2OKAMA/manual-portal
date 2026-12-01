@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" viewBox="0 0 1600 1170">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#588095"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK JP", "IPAゴシック", sans-serif; fill: #223b52; }
+      .title { font-size: 40px; font-weight: bold; }
+      .heading { font-size: 27px; font-weight: bold; }
+      .body { font-size: 21px; }
+      .small { font-size: 18px; fill: #506b7e; }
+      .white { fill: #fff; }
+      .bold { font-weight: bold; }
+    </style>
+  </defs>
+  <rect width="1600" height="1170" fill="#f3f7fa"/>
+  <rect width="1600" height="12" fill="#167d91"/>
+  <text x="65" y="77" class="title">中部チームでの手順書共有・活用イメージ</text>
+  <text x="67" y="115" class="body">将来、複数の管理事務所から手順書を確認できるようになった場合</text>
+
+  <!-- 各事務所から共通の入口へ -->
+  <rect x="55" y="155" width="1490" height="285" rx="22" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <text x="87" y="198" class="heading">事務所を越えて、必要な手順書を探せる</text>
+  <rect x="90" y="230" width="280" height="80" rx="14" fill="#e9f2f9" stroke="#a9c8da"/>
+  <text x="230" y="265" text-anchor="middle" class="body bold">管理事務所 A</text>
+  <text x="230" y="292" text-anchor="middle" class="small">応援者・手順書担当者</text>
+  <rect x="90" y="330" width="280" height="80" rx="14" fill="#e9f2f9" stroke="#a9c8da"/>
+  <text x="230" y="365" text-anchor="middle" class="body bold">管理事務所 B など</text>
+  <text x="230" y="392" text-anchor="middle" class="small">手順書の作成・管理</text>
+  <path d="M370 270 H512 M370 370 H465 V306 H512" fill="none" stroke="#588095" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="520" y="234" width="400" height="160" rx="18" fill="#137d8d"/>
+  <text x="720" y="280" text-anchor="middle" class="heading white">Manual Hub</text>
+  <text x="720" y="318" text-anchor="middle" class="body white">手順書を探す共通の入口</text>
+  <text x="720" y="355" text-anchor="middle" class="body white">作業名・文書番号で検索</text>
+  <path d="M920 315 H1032" fill="none" stroke="#588095" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="975" y="298" text-anchor="middle" class="small">リンク</text>
+  <rect x="1032" y="234" width="460" height="160" rx="18" fill="#f3eff9" stroke="#c8b7dd" stroke-width="2"/>
+  <text x="1262" y="278" text-anchor="middle" class="heading">各事務所の手順書</text>
+  <text x="1262" y="315" text-anchor="middle" class="body">SharePoint に保存された資料</text>
+  <text x="1262" y="354" text-anchor="middle" class="small">閲覧には資料のアクセス権が必要</text>
+
+  <!-- 応援業務 -->
+  <rect x="55" y="470" width="730" height="480" rx="22" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <rect x="55" y="470" width="730" height="70" rx="22" fill="#315e80"/>
+  <rect x="55" y="516" width="730" height="24" fill="#315e80"/>
+  <text x="85" y="516" class="heading white">活用例１　他事務所への応援業務</text>
+  <text x="85" y="580" class="body bold">これまで</text>
+  <rect x="85" y="595" width="670" height="88" rx="12" fill="#f1f3f5"/>
+  <text x="105" y="629" class="body">現地に到着 → キングファイルを探す</text>
+  <text x="105" y="660" class="body">→ 手順書・注意点を確認</text>
+  <text x="85" y="719" class="body bold">共有後のイメージ</text>
+  <rect x="85" y="735" width="670" height="88" rx="12" fill="#e7f4f6"/>
+  <text x="105" y="769" class="body">出発前に検索・手順を確認 → 現地へ</text>
+  <text x="105" y="800" class="body">→ 担当者と設備や危険要因を確認</text>
+  <rect x="85" y="846" width="670" height="69" rx="12" fill="#e9f4ed"/>
+  <text x="105" y="889" class="body bold">事前準備がしやすく、円滑な応援業務へ</text>
+
+  <!-- 手順書の作成・改訂 -->
+  <rect x="815" y="470" width="730" height="480" rx="22" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <rect x="815" y="470" width="730" height="70" rx="22" fill="#328563"/>
+  <rect x="815" y="516" width="730" height="24" fill="#328563"/>
+  <text x="845" y="516" class="heading white">活用例２　手順書の新規作成・改訂</text>
+  <text x="845" y="580" class="body bold">これまで</text>
+  <rect x="845" y="595" width="670" height="88" rx="12" fill="#f1f3f5"/>
+  <text x="865" y="629" class="body">他事務所の資料を簡単に確認できない</text>
+  <text x="865" y="660" class="body">→ 参考資料の収集や検討に時間がかかる</text>
+  <text x="845" y="719" class="body bold">共有後のイメージ</text>
+  <rect x="845" y="735" width="670" height="88" rx="12" fill="#eaf6ef"/>
+  <text x="865" y="769" class="body">類似作業を検索 → 他事務所の工夫を参考に</text>
+  <text x="865" y="800" class="body">→ 自事務所の設備・条件に合わせて作成</text>
+  <rect x="845" y="846" width="670" height="69" rx="12" fill="#e9f4ed"/>
+  <text x="865" y="889" class="body bold">知識の共有と、作成・改訂時間の短縮を期待</text>
+
+  <rect x="55" y="980" width="1490" height="125" rx="16" fill="#e6edf2"/>
+  <text x="85" y="1020" class="body bold">共有に向けた準備</text>
+  <text x="85" y="1052" class="small">各事務所の資料登録・文書番号の整理、最新版の管理、SharePointのアクセス権と一覧の公開範囲の確認が必要です。</text>
+  <text x="85" y="1082" class="small">図は将来の構想です。事前確認や他事務所の資料は、現地確認・自事務所での承認に代わるものではありません。</text>
+</svg>
