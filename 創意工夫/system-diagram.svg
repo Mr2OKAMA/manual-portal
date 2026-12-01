@@ -1,79 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Meiryo, 'Noto Sans CJK JP', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
   <defs>
-    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#59728b"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#7752a5"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK JP", "IPAゴシック", sans-serif; fill: #223b52; }
+      .title { font-size: 40px; font-weight: bold; }
+      .subtitle { font-size: 20px; fill: #617589; }
+      .label { font-size: 16px; font-weight: bold; letter-spacing: 1px; }
+      .heading { font-size: 27px; font-weight: bold; }
+      .body { font-size: 20px; }
+      .small { font-size: 17px; fill: #52697b; }
+      .white { fill: #fff; }
+      .header-sub { font-size: 17px; fill: #fff; }
+    </style>
   </defs>
-  <rect width="1200" height="760" fill="#f7f9fc"/>
-  <text x="600" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f3a5f">Manual Hub システム関係図</text>
 
-  <rect x="30" y="90" width="200" height="90" rx="12" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
-  <text x="130" y="125" text-anchor="middle" font-size="18" font-weight="bold">現場の作業員</text>
-  <text x="130" y="152" text-anchor="middle" font-size="14">閲覧のみ(ログイン不要)</text>
-  <rect x="30" y="300" width="200" height="90" rx="12" fill="#fff4e0" stroke="#dd8a00" stroke-width="2"/>
-  <text x="130" y="335" text-anchor="middle" font-size="18" font-weight="bold">editor(編集者)</text>
-  <text x="130" y="362" text-anchor="middle" font-size="14">登録・編集・削除</text>
-  <rect x="30" y="510" width="200" height="90" rx="12" fill="#fde8e8" stroke="#c53030" stroke-width="2"/>
-  <text x="130" y="545" text-anchor="middle" font-size="18" font-weight="bold">admin(管理者)</text>
-  <text x="130" y="572" text-anchor="middle" font-size="13">全操作+CSV一括・アカウント管理</text>
+  <rect width="1600" height="1080" fill="#f3f7fa"/>
+  <rect x="0" y="0" width="1600" height="12" fill="#167d91"/>
+  <text x="65" y="76" class="title">Manual Hub　システム関係図</text>
+  <text x="67" y="112" class="subtitle">手順書を探す入口と、情報・ファイルの保存先</text>
 
-  <rect x="320" y="60" width="300" height="640" rx="14" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
-  <text x="470" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#2b6cb0">サイト(GitHub Pages / Vanilla JS)</text>
-  <rect x="345" y="110" width="250" height="120" rx="8" fill="#e8f1fb" stroke="#2b6cb0"/>
-  <text x="470" y="138" text-anchor="middle" font-size="16" font-weight="bold">index.html 一覧</text>
-  <text x="470" y="166" text-anchor="middle" font-size="13">検索 / 分類絞り込み / 件数集計</text>
-  <text x="470" y="190" text-anchor="middle" font-size="13">id-rules.html 採番ルール</text>
-  <rect x="345" y="320" width="250" height="100" rx="8" fill="#fff4e0" stroke="#dd8a00"/>
-  <text x="470" y="352" text-anchor="middle" font-size="16" font-weight="bold">admin.html 管理画面</text>
-  <text x="470" y="380" text-anchor="middle" font-size="13">登録 / 編集 / 改訂日変更 / 削除</text>
-  <rect x="345" y="520" width="250" height="100" rx="8" fill="#fde8e8" stroke="#c53030"/>
-  <text x="470" y="552" text-anchor="middle" font-size="16" font-weight="bold">admin-console.html</text>
-  <text x="470" y="580" text-anchor="middle" font-size="13">CSV一括登録 / アカウント管理</text>
-  <text x="470" y="660" text-anchor="middle" font-size="12" fill="#666">db.js が Supabase へのアクセスを集約</text>
+  <!-- 利用者 -->
+  <rect x="55" y="155" width="310" height="506" rx="22" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <rect x="55" y="155" width="310" height="68" rx="22" fill="#315675"/>
+  <rect x="55" y="198" width="310" height="25" fill="#315675"/>
+  <text x="82" y="198" class="heading white">利用者のブラウザ</text>
+  <circle cx="105" cy="278" r="20" fill="#e2eff7"/>
+  <circle cx="105" cy="273" r="7" fill="#4a7898"/>
+  <path d="M91 290 Q105 276 119 290" fill="#4a7898"/>
+  <text x="140" y="278" class="body" font-weight="bold">閲覧者</text>
+  <text x="80" y="312" class="small">検索・資料の閲覧</text>
+  <text x="80" y="338" class="small">ログイン不要</text>
+  <line x1="80" y1="365" x2="340" y2="365" stroke="#e1e9ef"/>
+  <circle cx="105" cy="405" r="20" fill="#e7f4ef"/>
+  <path d="M96 405 l7 7 12 -16" fill="none" stroke="#27856c" stroke-width="3"/>
+  <text x="140" y="411" class="body" font-weight="bold">編集者</text>
+  <text x="80" y="447" class="small">認証後に登録・編集・削除</text>
+  <line x1="80" y1="470" x2="340" y2="470" stroke="#e1e9ef"/>
+  <circle cx="105" cy="510" r="20" fill="#fff1df"/>
+  <path d="M98 508 v-4 a7 7 0 0 1 14 0 v4 M97 508 h16 v12 h-16 z" fill="none" stroke="#bb7928" stroke-width="2"/>
+  <text x="140" y="517" class="body" font-weight="bold">管理者</text>
+  <text x="80" y="552" class="small">CSV一括登録・アカウント管理</text>
+  <text x="80" y="578" class="small">編集者の機能も利用可能</text>
+  <rect x="80" y="603" width="260" height="34" rx="8" fill="#eef4f7"/>
+  <text x="210" y="626" class="small" text-anchor="middle">PC・スマートフォン</text>
 
-  <rect x="740" y="60" width="430" height="640" rx="14" fill="#fff" stroke="#2f855a" stroke-width="2"/>
-  <text x="955" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#2f855a">Supabase(無料プラン)</text>
-  <rect x="765" y="110" width="380" height="250" rx="8" fill="#e6f6ec" stroke="#2f855a"/>
-  <text x="955" y="136" text-anchor="middle" font-size="16" font-weight="bold">PostgreSQL + RLS(Data API)</text>
-  <rect x="785" y="155" width="150" height="110" rx="6" fill="#fff" stroke="#2f855a"/>
-  <text x="860" y="178" text-anchor="middle" font-size="14" font-weight="bold">categories</text>
-  <text x="860" y="203" text-anchor="middle" font-size="12">code (PK)</text>
-  <text x="860" y="223" text-anchor="middle" font-size="12">name</text>
-  <text x="860" y="248" text-anchor="middle" font-size="12" fill="#666">4件</text>
-  <rect x="965" y="155" width="170" height="190" rx="6" fill="#fff" stroke="#2f855a"/>
-  <text x="1050" y="178" text-anchor="middle" font-size="14" font-weight="bold">documents</text>
-  <text x="1050" y="203" text-anchor="middle" font-size="12">no (PK) 文書番号</text>
-  <text x="1050" y="223" text-anchor="middle" font-size="12">category (FK)</text>
-  <text x="1050" y="243" text-anchor="middle" font-size="12">title</text>
-  <text x="1050" y="263" text-anchor="middle" font-size="12">revised_date</text>
-  <text x="1050" y="283" text-anchor="middle" font-size="12">url</text>
-  <text x="1050" y="303" text-anchor="middle" font-size="12">risk_assessment_url</text>
-  <text x="1050" y="333" text-anchor="middle" font-size="12" fill="#666">377件</text>
-  <line x1="935" y1="215" x2="965" y2="215" stroke="#2f855a" stroke-width="2"/>
-  <text x="950" y="208" text-anchor="middle" font-size="11">1:N</text>
-  <text x="955" y="352" text-anchor="middle" font-size="12" fill="#2f855a">閲覧=誰でも / 書込=admin・editor のみ</text>
+  <!-- サイト -->
+  <rect x="445" y="155" width="440" height="506" rx="22" fill="#fff" stroke="#9bcbd2" stroke-width="2"/>
+  <rect x="445" y="155" width="440" height="68" rx="22" fill="#137d8d"/>
+  <rect x="445" y="198" width="440" height="25" fill="#137d8d"/>
+  <text x="472" y="198" class="heading white">Manual Hub</text>
+  <text x="858" y="196" text-anchor="end" class="header-sub">GitHub Pages</text>
+  <rect x="473" y="248" width="384" height="110" rx="12" fill="#eaf7f7"/>
+  <text x="496" y="283" class="body" font-weight="bold">手順書一覧</text>
+  <text x="496" y="313" class="small">文書番号・作業名で検索</text>
+  <text x="496" y="340" class="small">分類、改訂日、資料へのリンク</text>
+  <rect x="473" y="377" width="384" height="110" rx="12" fill="#edf3fb"/>
+  <text x="496" y="412" class="body" font-weight="bold">管理画面</text>
+  <text x="496" y="442" class="small">情報の登録・編集・削除</text>
+  <text x="496" y="469" class="small">管理者：CSV一括・アカウント管理</text>
+  <rect x="473" y="506" width="384" height="118" rx="12" fill="#f4f6f8"/>
+  <text x="496" y="541" class="body" font-weight="bold">サイトのファイル</text>
+  <text x="496" y="571" class="small">HTML・JavaScript・SQLなどを</text>
+  <text x="496" y="598" class="small">確認、保管、修正できる</text>
 
-  <rect x="765" y="390" width="380" height="80" rx="8" fill="#e6f6ec" stroke="#2f855a"/>
-  <text x="955" y="422" text-anchor="middle" font-size="16" font-weight="bold">Supabase Auth</text>
-  <text x="955" y="448" text-anchor="middle" font-size="13">ログイン / role は app_metadata に保存</text>
+  <!-- 保存・認証・資料 -->
+  <rect x="1005" y="155" width="540" height="274" rx="22" fill="#fff" stroke="#a9d2be" stroke-width="2"/>
+  <rect x="1005" y="155" width="540" height="68" rx="22" fill="#328563"/>
+  <rect x="1005" y="198" width="540" height="25" fill="#328563"/>
+  <text x="1032" y="198" class="heading white">Supabase</text>
+  <text x="1515" y="196" text-anchor="end" class="header-sub">データ・認証</text>
+  <rect x="1030" y="244" width="490" height="90" rx="10" fill="#eaf6ef"/>
+  <text x="1050" y="276" class="body" font-weight="bold">データベース（PostgreSQL）</text>
+  <text x="1050" y="307" class="small">文書番号・分類・タイトル・改訂日・URL</text>
+  <text x="1050" y="360" class="small">Auth：ログイン・権限の確認</text>
+  <text x="1050" y="390" class="small">管理用機能：アカウント管理（管理者のみ）</text>
 
-  <rect x="765" y="510" width="380" height="100" rx="8" fill="#e6f6ec" stroke="#2f855a"/>
-  <text x="955" y="542" text-anchor="middle" font-size="16" font-weight="bold">Edge Function: admin-users</text>
-  <text x="955" y="568" text-anchor="middle" font-size="13">アカウント作成/権限変更/削除(admin のみ)</text>
-  <text x="955" y="590" text-anchor="middle" font-size="12" fill="#666">service_role キーはサーバー側のみ</text>
+  <rect x="1005" y="468" width="540" height="193" rx="22" fill="#fff" stroke="#c9b9de" stroke-width="2"/>
+  <rect x="1005" y="468" width="540" height="68" rx="22" fill="#7752a5"/>
+  <rect x="1005" y="511" width="540" height="25" fill="#7752a5"/>
+  <text x="1032" y="511" class="heading white">SharePoint</text>
+  <text x="1515" y="510" text-anchor="end" class="header-sub">資料の保存先</text>
+  <text x="1032" y="575" class="body" font-weight="bold">手順書・リスクアセスメント資料の本体</text>
+  <text x="1032" y="610" class="small">サイトのリンクから開く／アクセス権はSharePoint側で管理</text>
 
-  <rect x="470" y="715" width="300" height="38" rx="8" fill="#e9e3f7" stroke="#6b46c1" stroke-width="2"/>
-  <text x="620" y="739" text-anchor="middle" font-size="14" font-weight="bold">SharePoint(手順書の本体ファイル)</text>
+  <!-- 接続 -->
+  <path d="M365 300 H445" fill="none" stroke="#59728b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="405" y="284" text-anchor="middle" class="small">利用</text>
+  <path d="M885 292 H1005" fill="none" stroke="#59728b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="945" y="272" text-anchor="middle" class="small">読取・更新</text>
+  <path d="M885 406 H950 V389 H1005" fill="none" stroke="#59728b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="945" y="432" text-anchor="middle" class="small">認証・管理</text>
+  <path d="M885 570 H1005" fill="none" stroke="#7752a5" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow-purple)"/>
+  <text x="945" y="550" text-anchor="middle" class="small">リンクを開く</text>
 
-  <line x1="230" y1="135" x2="320" y2="150" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="230" y1="345" x2="320" y2="360" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="230" y1="555" x2="320" y2="560" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="620" y1="190" x2="740" y2="210" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <text x="680" y="185" text-anchor="middle" font-size="12">読取</text>
-  <line x1="620" y1="370" x2="740" y2="300" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <text x="680" y="340" text-anchor="middle" font-size="12">読書</text>
-  <line x1="620" y1="390" x2="740" y2="430" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <text x="675" y="425" text-anchor="middle" font-size="12">認証</text>
-  <line x1="620" y1="560" x2="740" y2="560" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
-  <text x="680" y="552" text-anchor="middle" font-size="12">管理API</text>
-  <path d="M345,200 C290,400 290,690 470,715" fill="none" stroke="#6b46c1" stroke-width="2" stroke-dasharray="6" marker-end="url(#a)"/>
-  <text x="250" y="690" font-size="12" fill="#6b46c1">URLを開くだけ</text>
+  <!-- 審査員向け要点 -->
+  <rect x="55" y="700" width="730" height="245" rx="20" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <rect x="55" y="700" width="10" height="245" rx="5" fill="#328563"/>
+  <text x="85" y="744" class="heading">セキュリティへの配慮</text>
+  <text x="85" y="784" class="body">・データ変更は認証された管理者・編集者に制限</text>
+  <text x="85" y="820" class="body">・データベース側でもRLSで権限を確認</text>
+  <text x="85" y="856" class="body">・管理用の秘密鍵はサーバー側で扱う</text>
+  <text x="85" y="907" class="small">※ 一覧情報はログインなしで閲覧可能。設定・運用の点検が必要です。</text>
+
+  <rect x="815" y="700" width="730" height="245" rx="20" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <rect x="815" y="700" width="10" height="245" rx="5" fill="#d3963c"/>
+  <text x="845" y="744" class="heading">継続利用と確認のために</text>
+  <text x="845" y="784" class="body">・プログラムの内容を点検・保管・引き継ぎできる</text>
+  <text x="845" y="820" class="body">・外部サービス停止時は移設や再構築を検討</text>
+  <text x="845" y="856" class="body">・バックアップと定期的な点検が必要</text>
+  <text x="845" y="907" class="small">※ ファイルの保管だけでは全機能の継続や安全は保証されません。</text>
+
+  <rect x="55" y="978" width="1490" height="56" rx="12" fill="#e6edf2"/>
+  <text x="800" y="1013" text-anchor="middle" font-size="18" fill="#465f72">現在はGitHub Pages・Supabase・外部CDN・SharePointに依存します。ブラウザ拡張機能ではありません。</text>
 </svg>
