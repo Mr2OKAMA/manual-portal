@@ -31,6 +31,7 @@
         <form id="manual-form" novalidate>
           <div class="form-grid">
           <label>文書番号<input name="no" required placeholder="例: 01-004"></label>
+          <label>担当班<select name="team" id="admin-team" required></select></label>
           <label>分類<select name="category" id="admin-category" required></select></label>
           <label>改訂日<input name="date" type="date" required></label>
           <label class="field--title">タイトル<input name="title" required placeholder="例: ポンプ停止手順"></label>
@@ -52,6 +53,7 @@
           <thead>
             <tr>
               <th scope="col">文書番号</th>
+              <th scope="col">担当班</th>
               <th scope="col">分類</th>
               <th scope="col">タイトル</th>
               <th scope="col">改訂日</th>
