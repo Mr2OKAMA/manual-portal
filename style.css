@@ -260,3 +260,11 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .admin-table .row-actions { white-space: nowrap; }
 .admin-table .secondary-button, .admin-table .delete-button { font-size: 12px; padding: 6px 12px; width: auto; }
 @media (max-width: 800px) { .form-grid label, .form-grid .field--title, .form-grid .field--wide { grid-column: span 6; } }
+
+/* 担当班タブ */
+.team-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 20px 0 0; border-bottom: 2px solid var(--blue); }
+.team-tab { align-items: center; background: #eef3fa; border: 0; border-radius: 6px 6px 0 0; color: var(--muted); cursor: pointer; display: flex; font: inherit; font-weight: 600; gap: 10px; padding: 10px 18px; }
+.team-tab[aria-selected="true"] { background: var(--blue); color: white; }
+.team-tab__count { font-family: "Space Grotesk", sans-serif; font-size: 15px; }
+.team-tab__count small { font-family: "IBM Plex Sans JP", sans-serif; font-size: 11px; margin-left: 2px; }
+.team-tag { font-size: 12px; font-weight: 600; white-space: nowrap; }

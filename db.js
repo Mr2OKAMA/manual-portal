@@ -5,8 +5,11 @@
     && !config.url.startsWith("YOUR_") && !config.anonKey.startsWith("YOUR_");
   const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
 
+  const DEFAULT_TEAM = "保守";
+
   function toDocument(row, categoryMap) {
     return {
+      team: row.team || DEFAULT_TEAM,
       no: row.no,
       category: row.category,
       categoryName: categoryMap.get(row.category) || row.category,
@@ -35,22 +38,27 @@
   async function fetchAll() {
     if (!client) {
       const data = await loadFromJson();
-      return { categories: data.categories, documents: data.documents };
+      const documents = data.documents.map((d) => ({ ...d, team: d.team || DEFAULT_TEAM }));
+      const teams = data.teams || [...new Set(documents.map((d) => d.team))].map((name) => ({ name }));
+      return { categories: data.categories, teams, documents };
     }
-    const [cats, docs] = await Promise.all([
+    const [cats, teamRes, docs] = await Promise.all([
       client.from("categories").select("code, name").order("code"),
+      client.from("teams").select("name").order("sort_order").order("name"),
       client.from("documents").select("*").order("no")
     ]);
     if (cats.error) throw new Error(`分類の取得に失敗しました: ${cats.error.message}`);
     if (docs.error) throw new Error(`手順書の取得に失敗しました: ${docs.error.message}`);
+    if (teamRes.error) throw new Error(`担当班の取得に失敗しました: ${teamRes.error.message}(schema.sql を再実行してください)`);
     const categoryMap = new Map(cats.data.map((c) => [c.code, c.name]));
-    return { categories: cats.data, documents: docs.data.map((row) => toDocument(row, categoryMap)) };
+    return { categories: cats.data, teams: teamRes.data, documents: docs.data.map((row) => toDocument(row, categoryMap)) };
   }
 
   async function addDocument(doc) {
     const { error } = await requireClient().from("documents").insert({
       no: doc.no,
       category: doc.category,
+      team: doc.team || DEFAULT_TEAM,
       title: doc.title,
       revised_date: doc.date,
       url: doc.url,
@@ -63,6 +71,7 @@
     const payload = rows.map((doc) => ({
       no: doc.no,
       category: doc.category,
+      team: doc.team || DEFAULT_TEAM,
       title: doc.title,
       revised_date: doc.date,
       url: doc.url,
@@ -80,6 +89,7 @@
     const { error } = await requireClient().from("documents").update({
       no: doc.no,
       category: doc.category,
+      team: doc.team || DEFAULT_TEAM,
       title: doc.title,
       revised_date: doc.date,
       url: doc.url,

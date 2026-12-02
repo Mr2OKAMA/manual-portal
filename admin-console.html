@@ -24,7 +24,7 @@
     <div id="console" hidden>
     <section class="admin-panel" id="bulk-panel" aria-labelledby="bulk-heading">
       <div class="panel-heading"><span class="panel-index">01</span><div><h2 id="bulk-heading">一括登録(CSV)</h2><p>Excel の表をコピーして貼り付けるか、CSV ファイルを選択してください。</p></div></div>
-      <p class="bulk-help">列の順番: <code>文書番号, 分類コード, タイトル, 改訂日, 本体URL, リスクURL(任意)</code>。1行目の見出し行は自動で判別します。改訂日は <code>2026-11-30</code> または <code>2026/11/30</code> 形式です。</p>
+      <p class="bulk-help">列の順番: <code>文書番号, 分類コード, タイトル, 改訂日, 本体URL, リスクURL(任意), 担当班(任意・省略時は「保守」)</code>。1行目の見出し行は自動で判別します。改訂日は <code>2026-11-30</code> または <code>2026/11/30</code> 形式です。</p>
       <div class="bulk-actions">
         <button type="button" class="secondary-button" id="bulk-template">テンプレートCSVをダウンロード</button>
         <label class="file-button">CSVファイルを選択<input type="file" id="bulk-file" accept=".csv,.tsv,.txt,text/csv" hidden></label>
@@ -38,7 +38,7 @@
       </div>
       <p id="bulk-message" class="form-message" role="status"></p>
       <div id="bulk-result" hidden>
-        <div class="table-wrap"><table class="admin-table"><thead><tr><th>行</th><th>状態</th><th>文書番号</th><th>分類</th><th>タイトル</th><th>改訂日</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>行</th><th>状態</th><th>文書番号</th><th>担当班</th><th>分類</th><th>タイトル</th><th>改訂日</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
       </div>
     </section>
     <section class="admin-panel" id="accounts-panel" aria-labelledby="accounts-heading">

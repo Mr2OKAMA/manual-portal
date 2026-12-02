@@ -60,15 +60,17 @@
 
   const isUrl = (value) => /^https?:\/\/\S+$/i.test(value);
 
-  function validate(records, categoryCodes, existing, overwrite) {
+  function validate(records, categoryCodes, teamNames, existing, overwrite) {
     if (records.length && HEADER_WORDS.includes(records[0][0].trim().toLowerCase())) records = records.slice(1);
     const seen = new Set();
     return records.map((cols, index) => {
-      const [no = "", category = "", title = "", date = "", url = "", ra = ""] = cols.map((c) => c.trim());
-      const doc = { line: index + 1, no, category, title, date: normalizeDate(date), url, riskAssessmentUrl: ra };
+      const [no = "", category = "", title = "", date = "", url = "", ra = "", teamCol = ""] = cols.map((c) => c.trim());
+      const team = teamCol || "保守";
+      const doc = { line: index + 1, no, team, category, title, date: normalizeDate(date), url, riskAssessmentUrl: ra };
       const errors = [];
       if (!no) errors.push("文書番号が空です");
       if (!categoryCodes.has(category)) errors.push(`分類コード「${category}」が存在しません`);
+      if (!teamNames.has(team)) errors.push(`担当班「${team}」が存在しません`);
       if (!title) errors.push("タイトルが空です");
       if (!doc.date) errors.push("改訂日の形式が不正です");
       if (!isUrl(url)) errors.push("本体URLが不正です");
@@ -85,7 +87,7 @@
     const labels = { new: ["bulk-status--ok", "新規"], update: ["bulk-status--ok", "更新"], skip: ["bulk-status--skip", "スキップ"], error: ["bulk-status--error", "エラー"] };
     els.rows.innerHTML = results.map((r) => {
       const [cls, label] = labels[r.status];
-      return `<tr><td>${r.line}</td><td><span class="${cls}">${label}</span><br><small>${escapeHtml(r.status === "error" || r.status === "skip" ? r.note : "")}</small></td><td>${escapeHtml(r.no)}</td><td>${escapeHtml(r.category)}</td><td class="title-cell">${escapeHtml(r.title)}</td><td>${escapeHtml(r.date || "")}</td></tr>`;
+      return `<tr><td>${r.line}</td><td><span class="${cls}">${label}</span><br><small>${escapeHtml(r.status === "error" || r.status === "skip" ? r.note : "")}</small></td><td>${escapeHtml(r.no)}</td><td>${escapeHtml(r.team)}</td><td>${escapeHtml(r.category)}</td><td class="title-cell">${escapeHtml(r.title)}</td><td>${escapeHtml(r.date || "")}</td></tr>`;
     }).join("");
     els.result.hidden = results.length === 0;
   }
@@ -98,7 +100,7 @@
     try {
       const overwrite = document.querySelector('input[name="bulk-mode"]:checked').value === "overwrite";
       const data = await ManualDB.fetchAll();
-      const results = validate(parseDelimited(text), new Set(data.categories.map((c) => c.code)), new Set(data.documents.map((d) => d.no)), overwrite);
+      const results = validate(parseDelimited(text), new Set(data.categories.map((c) => c.code)), new Set(data.teams.map((t) => t.name)), new Set(data.documents.map((d) => d.no)), overwrite);
       render(results);
       const count = (s) => results.filter((r) => r.status === s).length;
       validRows = results.filter((r) => r.status === "new" || r.status === "update");
@@ -147,7 +149,7 @@
   }
 
   function downloadTemplate() {
-    const csv = "\uFEFF文書番号,分類コード,タイトル,改訂日,本体URL,リスクURL(任意)\r\nMH00-9999,02,サンプル手順書,2026-11-30,https://sharepoint.example.com/manuals/sample,\r\n";
+    const csv = "\uFEFF文書番号,分類コード,タイトル,改訂日,本体URL,リスクURL(任意),担当班(任意・省略時は保守)\r\nMH00-9999,02,サンプル手順書,2026-11-30,https://sharepoint.example.com/manuals/sample,,保守\r\n";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     link.download = "manuals-template.csv";
