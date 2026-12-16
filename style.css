@@ -267,6 +267,11 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .team-tab[aria-selected="true"] { background: var(--blue); color: white; }
 .team-tab__count { font-family: "Space Grotesk", sans-serif; font-size: 15px; }
 .team-tab__count small { font-family: "IBM Plex Sans JP", sans-serif; font-size: 11px; margin-left: 2px; }
+.routine-tabs { background: #f6f9fc; border: 1px solid var(--line); border-top: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+.routine-tab { align-items: center; background: white; border: 1px solid #b8c7d9; border-radius: 999px; color: var(--muted); cursor: pointer; display: flex; font: inherit; font-size: 13px; font-weight: 600; gap: 8px; padding: 5px 14px; }
+.routine-tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: white; }
+.routine-tab__count { font-family: "Space Grotesk", sans-serif; }
+.routine-tab__count small { font-family: "IBM Plex Sans JP", sans-serif; font-size: 10px; margin-left: 2px; }
 .team-tag { font-size: 12px; font-weight: 600; white-space: nowrap; }
 .status-tag { border-radius: 999px; display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; white-space: nowrap; }
 .status-tag--active { background: #e7f4ea; color: #1e7b34; }
