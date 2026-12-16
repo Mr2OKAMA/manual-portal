@@ -249,11 +249,11 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .admin-table { min-width: 960px; }
 .admin-table th { background: #f2f5f8; position: sticky; top: 0; z-index: 1; white-space: nowrap; font-size: 12px; text-align: left; padding: 10px 12px; }
 .admin-table td { border-bottom: 1px solid var(--line); font-size: 13px; padding: 10px 12px; vertical-align: middle; }
-.admin-table td:nth-child(1) { white-space: nowrap; }
-.admin-table td:nth-child(2) { white-space: nowrap; color: var(--muted); font-size: 12px; }
-.admin-table td:nth-child(3) { min-width: 280px; }
-.admin-table td:nth-child(4) { white-space: nowrap; }
-.admin-table td:nth-child(5), .admin-table td:nth-child(6) { white-space: nowrap; text-align: center; }
+.admin-table td:nth-child(1), .admin-table td:nth-child(2) { white-space: nowrap; }
+.admin-table td:nth-child(3), .admin-table td:nth-child(4) { white-space: nowrap; color: var(--muted); font-size: 12px; }
+.admin-table td:nth-child(5) { min-width: 280px; }
+.admin-table td:nth-child(6) { white-space: nowrap; }
+.admin-table td:nth-child(7), .admin-table td:nth-child(8) { white-space: nowrap; text-align: center; }
 .admin-table tbody tr:hover { background: #f7fbff; }
 .admin-table tr.is-editing-row { background: #fff4dd; }
 .admin-table input[type="date"] { border: 1px solid #b8c7d9; font: inherit; font-size: 12px; height: 32px; padding: 0 6px; }
@@ -268,3 +268,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .team-tab__count { font-family: "Space Grotesk", sans-serif; font-size: 15px; }
 .team-tab__count small { font-family: "IBM Plex Sans JP", sans-serif; font-size: 11px; margin-left: 2px; }
 .team-tag { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status-tag { border-radius: 999px; display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; white-space: nowrap; }
+.status-tag--active { background: #e7f4ea; color: #1e7b34; }
+.status-tag--retired { background: #f1f1f1; color: #6b6b6b; }
+tr.is-retired .title-cell, tr.is-retired .document-number { color: var(--muted); text-decoration: line-through; }

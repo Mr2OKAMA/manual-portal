@@ -13,6 +13,7 @@ const els = {
   message: document.querySelector("#form-message"),
   category: document.querySelector("#admin-category"),
   team: document.querySelector("#admin-team"),
+  status: document.querySelector("#admin-status"),
   search: document.querySelector("#admin-search"),
   list: document.querySelector("#admin-list"),
   count: document.querySelector("#admin-result-count"),
@@ -44,6 +45,7 @@ function renderList() {
   els.list.innerHTML = items.map((d) => `
     <tr class="${d.no === editingNo ? "is-editing-row" : ""}">
       <td><span class="document-number">${escapeHtml(d.no)}</span></td>
+      <td><span class="status-tag status-tag--${d.status === "廃棄" ? "retired" : "active"}">${escapeHtml(d.status)}</span></td>
       <td>${escapeHtml(d.team)}</td>
       <td>${escapeHtml(d.categoryName)}</td>
       <td class="title-cell">${escapeHtml(d.title)}</td>
@@ -59,6 +61,7 @@ async function reload() {
   categories = data.categories;
   documents = data.documents;
   els.category.innerHTML = categories.map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} ${escapeHtml(c.name)}</option>`).join("");
+  els.status.innerHTML = ManualDB.STATUSES.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
   els.team.innerHTML = data.teams.map((t) => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`).join("");
   renderList();
 }
@@ -99,6 +102,7 @@ function enterEditMode(doc) {
   editingNo = doc.no;
   els.form.elements.no.value = doc.no;
   els.form.elements.team.value = doc.team;
+  els.form.elements.status.value = doc.status;
   els.form.elements.category.value = doc.category;
   els.form.elements.title.value = doc.title;
   els.form.elements.date.value = doc.date;
@@ -118,6 +122,7 @@ function exitEditMode() {
   editingNo = null;
   els.form.reset();
   els.team.value = "保守";
+  els.status.value = "運用中";
   els.heading.textContent = "新規手順書を登録";
   els.hint.textContent = "文書番号・分類・タイトル・改訂日・本体URLは必須です。";
   els.submitLabel.textContent = "手順書を登録";
@@ -135,7 +140,7 @@ els.form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(els.form));
   const doc = {
-    no: data.no.trim(), team: data.team, category: data.category, title: data.title.trim(),
+    no: data.no.trim(), team: data.team, status: data.status, category: data.category, title: data.title.trim(),
     date: data.date, url: data.url.trim(), riskAssessmentUrl: (data.riskAssessmentUrl || "").trim()
   };
   if (!doc.no || !doc.team || !doc.category || !doc.title || !doc.date || !doc.url) {
