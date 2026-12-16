@@ -1,4 +1,5 @@
-const state = { query: "", category: "", team: "" };
+const state = { query: "", category: "", team: "", routine: "" };
+const ROUTINE_TYPES = [{ value: "T", label: "定常" }, { value: "H", label: "非定常" }];
 let categories = [];
 let teams = [];
 
@@ -17,6 +18,7 @@ const elements = {
   total: document.querySelector("#total-count"),
   summary: document.querySelector("#category-summary"),
   tabs: document.querySelector("#team-tabs"),
+  routineTabs: document.querySelector("#routine-tabs"),
   resultCount: document.querySelector("#result-count"),
   resultsLabel: document.querySelector("#results-label")
 };
@@ -46,8 +48,27 @@ function renderTabs(items) {
   elements.tabs.innerHTML = tabs.map((t) => `<button type="button" role="tab" class="team-tab" aria-selected="${state.team === t.value}" data-team="${escapeHtml(t.value)}">${escapeHtml(t.label)}<span class="team-tab__count">${t.count}<small>件</small></span></button>`).join("");
 }
 
+// 文書番号の2文字目が定常区分(T=定常、H=非定常)
+function routineOf(item) {
+  return String(item.no || "").charAt(1).toUpperCase();
+}
+
+function inTeam(item) {
+  return !state.team || item.team === state.team;
+}
+
+function inRoutine(item) {
+  return !state.routine || routineOf(item) === state.routine;
+}
+
+function renderRoutineTabs(allItems) {
+  const items = allItems.filter(inTeam);
+  const tabs = [{ value: "", label: "すべて", count: items.length }, ...ROUTINE_TYPES.map((r) => ({ ...r, count: items.filter((i) => routineOf(i) === r.value).length }))];
+  elements.routineTabs.innerHTML = tabs.map((t) => `<button type="button" role="tab" class="routine-tab" aria-selected="${state.routine === t.value}" data-routine="${escapeHtml(t.value)}">${escapeHtml(t.label)}<span class="routine-tab__count">${t.count}<small>件</small></span></button>`).join("");
+}
+
 function renderSummary(allItems) {
-  const items = state.team ? allItems.filter((i) => i.team === state.team) : allItems;
+  const items = allItems.filter((i) => inTeam(i) && inRoutine(i));
   elements.total.textContent = items.length;
   elements.summary.innerHTML = categories.map(({ code, name }) => {
     const count = items.filter((item) => item.category === code).length;
@@ -59,14 +80,14 @@ function getFilteredDocuments(items) {
   const query = normalize(state.query);
   return items.filter((item) => {
     const matchesQuery = !query || normalize(`${item.no}${item.title}`).includes(query);
-    return matchesQuery && (!state.team || item.team === state.team) && (!state.category || item.category === state.category);
+    return matchesQuery && inTeam(item) && inRoutine(item) && (!state.category || item.category === state.category);
   });
 }
 
 function renderList(items) {
   const filteredDocuments = getFilteredDocuments(items);
   elements.resultCount.textContent = `${filteredDocuments.length}件`;
-  elements.resultsLabel.textContent = state.query || state.category || state.team ? "検索結果" : "マニュアル一覧";
+  elements.resultsLabel.textContent = state.query || state.category || state.team || state.routine ? "検索結果" : "マニュアル一覧";
   elements.list.innerHTML = filteredDocuments.map((item) => `
     <tr class="${item.status === "廃棄" ? "is-retired" : ""}">
       <td><span class="document-number">${escapeHtml(item.no)}</span></td>
@@ -86,14 +107,25 @@ async function initialize() {
     const loadedDocuments = await loadDocuments();
     renderCategoryOptions();
     renderTabs(loadedDocuments);
+    renderRoutineTabs(loadedDocuments);
     renderSummary(loadedDocuments);
     renderList(loadedDocuments);
+
+    elements.routineTabs.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-routine]");
+      if (!tab) return;
+      state.routine = tab.dataset.routine;
+      renderRoutineTabs(loadedDocuments);
+      renderSummary(loadedDocuments);
+      renderList(loadedDocuments);
+    });
 
     elements.tabs.addEventListener("click", (event) => {
       const tab = event.target.closest("[data-team]");
       if (!tab) return;
       state.team = tab.dataset.team;
       renderTabs(loadedDocuments);
+      renderRoutineTabs(loadedDocuments);
       renderSummary(loadedDocuments);
       renderList(loadedDocuments);
     });
