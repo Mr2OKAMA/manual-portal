@@ -68,8 +68,9 @@ function renderList(items) {
   elements.resultCount.textContent = `${filteredDocuments.length}件`;
   elements.resultsLabel.textContent = state.query || state.category || state.team ? "検索結果" : "マニュアル一覧";
   elements.list.innerHTML = filteredDocuments.map((item) => `
-    <tr>
+    <tr class="${item.status === "廃棄" ? "is-retired" : ""}">
       <td><span class="document-number">${escapeHtml(item.no)}</span></td>
+      <td><span class="status-tag status-tag--${item.status === "廃棄" ? "retired" : "active"}">${escapeHtml(item.status)}</span></td>
       <td><span class="team-tag">${escapeHtml(item.team)}</span></td>
       <td><span class="category-tag category-tag--${escapeHtml(item.category)}">${escapeHtml(item.categoryName)}</span></td>
       <td class="title-cell">${escapeHtml(item.title)}</td>

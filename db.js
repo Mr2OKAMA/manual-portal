@@ -6,10 +6,13 @@
   const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
 
   const DEFAULT_TEAM = "保守";
+  const DEFAULT_STATUS = "運用中";
+  const STATUSES = ["運用中", "廃棄"];
 
   function toDocument(row, categoryMap) {
     return {
       team: row.team || DEFAULT_TEAM,
+      status: row.status || DEFAULT_STATUS,
       no: row.no,
       category: row.category,
       categoryName: categoryMap.get(row.category) || row.category,
@@ -38,7 +41,7 @@
   async function fetchAll() {
     if (!client) {
       const data = await loadFromJson();
-      const documents = data.documents.map((d) => ({ ...d, team: d.team || DEFAULT_TEAM }));
+      const documents = data.documents.map((d) => ({ ...d, team: d.team || DEFAULT_TEAM, status: d.status || DEFAULT_STATUS }));
       const teams = data.teams || [...new Set(documents.map((d) => d.team))].map((name) => ({ name }));
       return { categories: data.categories, teams, documents };
     }
@@ -59,6 +62,7 @@
       no: doc.no,
       category: doc.category,
       team: doc.team || DEFAULT_TEAM,
+      status: doc.status || DEFAULT_STATUS,
       title: doc.title,
       revised_date: doc.date,
       url: doc.url,
@@ -90,6 +94,7 @@
       no: doc.no,
       category: doc.category,
       team: doc.team || DEFAULT_TEAM,
+      status: doc.status || DEFAULT_STATUS,
       title: doc.title,
       revised_date: doc.date,
       url: doc.url,
@@ -141,5 +146,5 @@
     await requireClient().auth.signOut();
   }
 
-  window.ManualDB = { configured, fetchAll, addDocument, bulkUpsert, updateDocument, updateDate, deleteDocument, getSession, getRole, canEdit, manageUsers, signIn, signOut };
+  window.ManualDB = { configured, STATUSES, fetchAll, addDocument, bulkUpsert, updateDocument, updateDate, deleteDocument, getSession, getRole, canEdit, manageUsers, signIn, signOut };
 })();

@@ -28,6 +28,11 @@ create table if not exists public.documents (
 -- 既存DBへの移行: 既存の手順書はすべて「保守」になります
 alter table public.documents add column if not exists team text not null default '保守' references public.teams (name);
 
+-- 状態(運用中 / 廃棄)。既存の手順書はすべて「運用中」になります
+alter table public.documents add column if not exists status text not null default '運用中';
+alter table public.documents drop constraint if exists documents_status_check;
+alter table public.documents add constraint documents_status_check check (status in ('運用中', '廃棄'));
+
 create index if not exists documents_team_idx on public.documents (team);
 create index if not exists documents_category_idx on public.documents (category);
 
