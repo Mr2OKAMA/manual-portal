@@ -59,7 +59,7 @@
       </div>
       <table>
         <thead><tr><th scope="col">コード</th><th scope="col">意味</th></tr></thead>
-        <tbody>
+        <tbody id="code-work-type">
           <tr><td class="document-number">M</td><td>保守点検作業</td></tr>
           <tr><td class="document-number">W</td><td>水処理作業</td></tr>
           <tr><td class="document-number">E</td><td>電気点検作業</td></tr>
@@ -80,7 +80,7 @@
       </div>
       <table>
         <thead><tr><th scope="col">コード</th><th scope="col">意味</th></tr></thead>
-        <tbody>
+        <tbody id="code-routine">
           <tr><td class="document-number">T</td><td>定常作業</td></tr>
           <tr><td class="document-number">H</td><td>非定常作業</td></tr>
         </tbody>
@@ -97,7 +97,7 @@
       </div>
       <table>
         <thead><tr><th scope="col">コード</th><th scope="col">意味</th></tr></thead>
-        <tbody>
+        <tbody id="code-inspection">
           <tr><td class="document-number">00</td><td>非定常作業</td></tr>
           <tr><td class="document-number">01</td><td>月点検</td></tr>
           <tr><td class="document-number">06</td><td>6ヶ月点検</td></tr>
@@ -116,7 +116,7 @@
       </div>
       <table>
         <thead><tr><th scope="col">コード</th><th scope="col">施設名</th></tr></thead>
-        <tbody>
+        <tbody id="code-facility">
           <tr><td class="document-number">01</td><td>流入ポンプ棟</td></tr>
           <tr><td class="document-number">02</td><td>1系水処理</td></tr>
           <tr><td class="document-number">03</td><td>2系水処理</td></tr>
@@ -143,7 +143,36 @@
       </table>
       <div class="notice"><strong>注意</strong><span>新しい施設が増設された場合は23から順に番号を増やしていきます。改定日は最新のものだけを記入します。</span></div>
     </section>
+    <section class="admin-panel" aria-labelledby="number-list-title" style="margin-top: 25px;">
+      <div class="panel-heading">
+        <span class="panel-index">6</span>
+        <div>
+          <h2 id="number-list-title">管理番号一覧・空き番号</h2>
+          <p>登録済みの管理番号を「作業種別＋定常区分＋点検種別」と「施設番号」ごとにまとめ、次に使える番号と欠番を表示します。新規作成時は条件を選んで番号を確認してください。</p>
+        </div>
+      </div>
+      <div class="number-filters">
+        <label class="filter-field">作業種別<select id="filter-work-type"></select></label>
+        <label class="filter-field">定常区分<select id="filter-routine"></select></label>
+        <label class="filter-field">点検種別<select id="filter-inspection"></select></label>
+        <label class="filter-field">施設<select id="filter-facility"></select></label>
+      </div>
+      <div id="next-number" class="next-number" aria-live="polite"></div>
+      <p id="number-status" class="number-status" role="status">読み込み中…</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">番号グループ</th><th scope="col">施設</th><th scope="col">件数</th><th scope="col">使用済みの昇順番号</th><th scope="col">欠番</th><th scope="col">次の番号</th></tr></thead>
+          <tbody id="number-groups"></tbody>
+        </table>
+      </div>
+      <div id="number-irregular"></div>
+      <div class="notice"><strong>見方</strong><span>新規作成時は「次の番号」(最大の昇順番号＋1)を使います。廃棄済みの番号も使用済みとして扱い、再利用しません。欠番は過去に削除された可能性があるため、使う場合は担当者に確認してください。<span class="number-chip number-chip--retired">取消線</span>は廃棄、<span class="number-chip number-chip--duplicate">赤</span>は重複登録です。</span></div>
+    </section>
   </main>
   <footer><span>MANUAL HUB</span><span>Internal knowledge portal</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="id-rules.js"></script>
 </body>
 </html>
