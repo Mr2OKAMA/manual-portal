@@ -9,7 +9,7 @@
 | 画面 | 利用者 | できること |
 | --- | --- | --- |
 | `index.html`(一覧) | 誰でも | 文書番号・タイトル検索(`/` キーで検索欄へ移動)、担当班タブ、定常・非定常の切り替え(文書番号の2文字目 `T`=定常 / `H`=非定常で判定)、分類絞り込み、件数集計、本体・リスクアセスメント資料を開く |
-| `id-rules.html` | 誰でも | 管理番号の採番ルールを確認 |
+| `id-rules.html` | 誰でも | 管理番号の採番ルールを確認、登録済み番号の一覧・欠番・次に使える番号を確認(新規作成時の採番用) |
 | `admin.html`(管理画面) | admin / editor | 手順書の新規登録、全項目の編集、改訂日の直接変更、削除、検索 |
 | `admin-console.html`(アドミン専用) | admin のみ | CSV 一括登録、アカウント管理(作成・権限変更・パスワード再設定・削除) |
 
@@ -57,7 +57,7 @@
 - `index.html` / `script.js`: 一覧画面(検索・絞り込み・件数集計)
 - `admin.html` / `admin.js`: 管理画面(ログイン、登録・編集・削除)
 - `admin-console.html` / `admin-console.js` / `bulk.js`: アドミン専用ページ(アカウント管理、CSV 一括登録)
-- `id-rules.html`: 管理番号ルール一覧
+- `id-rules.html` / `id-rules.js`: 管理番号ルール一覧、番号グループ別の使用済み番号・欠番・次の番号
 - `style.css`: Microsoft 365 / SharePoint を意識したレスポンシブ UI
 - `db.js`: Supabase アクセス層(取得・登録・更新・一括登録・削除・認証・アカウント管理呼び出し)
 - `supabase-config.js`: Supabase の URL / anon キー(公開前提のキーのみ)

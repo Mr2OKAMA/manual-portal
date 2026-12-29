@@ -277,3 +277,21 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .status-tag--active { background: #e7f4ea; color: #1e7b34; }
 .status-tag--retired { background: #f1f1f1; color: #6b6b6b; }
 tr.is-retired .title-cell, tr.is-retired .document-number { color: var(--muted); text-decoration: line-through; }
+
+/* 管理番号一覧・空き番号(id-rules.html) */
+.number-filters { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 18px; }
+.number-filters .filter-field { min-width: 0; }
+.next-number { align-items: center; background: #eef5fc; border-left: 3px solid var(--blue); display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 14px; padding: 16px 20px; }
+.next-number__label { color: var(--muted); font-size: 11px; font-weight: 600; }
+.next-number__value { color: var(--blue); font-family: "Space Grotesk", sans-serif; font-size: 26px; }
+.next-number__value--full { color: var(--red); }
+.next-number__hint { color: var(--muted); font-size: 12px; }
+.number-status { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+.number-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.number-chip { background: #f1f4f8; border: 1px solid var(--line); display: inline-block; font-family: "Space Grotesk", sans-serif; font-size: 11px; padding: 2px 6px; }
+.number-chip--retired { color: var(--muted); text-decoration: line-through; }
+.number-chip--duplicate { background: #fff6f5; border-color: var(--red); color: var(--red); }
+.number-chip--gap { background: white; border-style: dashed; color: var(--orange); }
+.notice--warning { background: #fff8f0; border-left-color: var(--orange); }
+@media (max-width: 800px) { .number-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nowrap-cell { white-space: nowrap; }
